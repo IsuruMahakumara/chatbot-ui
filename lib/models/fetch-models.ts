@@ -5,7 +5,15 @@ import { LLM_LIST_MAP } from "./llm/llm-list"
 
 export const fetchHostedModels = async (profile: Tables<"profiles">) => {
   try {
-    const providers = ["google", "anthropic", "mistral", "groq", "perplexity"]
+    const providers = [
+      "google",
+      "anthropic",
+      "mistral",
+      "groq",
+      "perplexity",
+      // Include custom local HTTP provider without requiring API keys
+      "myapi"
+    ]
 
     if (profile.use_azure_openai) {
       providers.push("azure")
@@ -24,6 +32,15 @@ export const fetchHostedModels = async (profile: Tables<"profiles">) => {
     let modelsToAdd: LLM[] = []
 
     for (const provider of providers) {
+      // MyAPI does not require API keys or env flags
+      if (provider === "myapi") {
+        const models = LLM_LIST_MAP[provider]
+        if (Array.isArray(models)) {
+          modelsToAdd.push(...models)
+        }
+        continue
+      }
+
       let providerKey: keyof typeof profile
 
       if (provider === "google") {
