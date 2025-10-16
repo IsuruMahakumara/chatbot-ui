@@ -7,6 +7,7 @@ export type LLMID =
   | MistralLLMID
   | GroqLLMID
   | PerplexityLLMID
+  | MyApiLLMID
 
 // OpenAI Models (UPDATED 5/13/24)
 export type OpenAILLMID =
@@ -79,3 +80,6 @@ export interface LLM {
 export interface OpenRouterLLM extends LLM {
   maxContext: number
 }
+
+// MyAPI Models (local HTTP endpoint)
+export type MyApiLLMID = "myapi-local"
