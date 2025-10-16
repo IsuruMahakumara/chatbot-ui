@@ -3,7 +3,7 @@ import { LLM } from "@/types"
 const MYAPI_PLATFORM_LINK = "http://localhost:8000/ask"
 
 const MYAPI_DEFAULT: LLM = {
-  modelId: "gpt-3.5-turbo" as any, // reuse a generic id to avoid adding new union now
+  modelId: "myapi-local" as any,
   modelName: "MyAPI Local",
   provider: "myapi",
   hostedId: "myapi-local",
